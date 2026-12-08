@@ -300,6 +300,117 @@ def plot_regression_results(results_list, per_fig=2, save_path=None):
 
     plt.show()
 
+def plot_eeg_histograms(dataset, bins=10, show_normal=True, per_fig=4, save_path=None):
+    """
+    Plots histograms for each requested EEG group/state variable to visually
+    check shape, skewness, and approximate normality.
+    """
+    series_specs = [
+        (
+            "ADHD Group (All Tasks Avg, adhd=1)",
+            dataset.loc[dataset["adhd"] == 1, "overall_mean"].to_numpy(dtype=float),
+            "tab:red",
+        ),
+        (
+            "Control Group (All Tasks Avg, adhd=0)",
+            dataset.loc[dataset["adhd"] == 0, "overall_mean"].to_numpy(dtype=float),
+            "tab:blue",
+        ),
+        (
+            "Males (All Tasks Avg, gender=0)",
+            dataset.loc[dataset["gender"] == 0, "overall_mean"].to_numpy(dtype=float),
+            "tab:green",
+        ),
+        (
+            "Females (All Tasks Avg, gender=1)",
+            dataset.loc[dataset["gender"] == 1, "overall_mean"].to_numpy(dtype=float),
+            "tab:purple",
+        ),
+        (
+            "Eyes Closed (Eyes Closed Tasks Avg)",
+            dataset["eyes_closed_mean"].to_numpy(dtype=float),
+            "tab:cyan",
+        ),
+        (
+            "Eyes Open (Eyes Open Tasks Avg)",
+            dataset["eyes_open_mean"].to_numpy(dtype=float),
+            "tab:orange",
+        ),
+        (
+            "Cognitive Challenge (Cognitive Challenge Meas.)",
+            dataset["cognitive_challenge_mean"].to_numpy(dtype=float),
+            "tab:brown",
+        ),
+    ]
+
+    n_items = len(series_specs)
+    num_figs = math.ceil(n_items / per_fig)
+
+    for f_idx in range(num_figs):
+        start = f_idx * per_fig
+        end = min(start + per_fig, n_items)
+        batch = series_specs[start:end]
+        k = len(batch)
+
+        cols = 2 if k > 1 else 1
+        rows = math.ceil(k / cols)
+        fig, axes = plt.subplots(rows, cols, figsize=(6.8 * cols, 4.6 * rows), squeeze=False)
+        axes_flat = axes.ravel()
+
+        for i, (title, vals, color) in enumerate(batch):
+            ax = axes_flat[i]
+            vals = vals[np.isfinite(vals)]
+
+            mean_val = float(np.mean(vals))
+            median_val = float(np.median(vals))
+            std_val = float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0
+
+            counts, bin_edges, _ = ax.hist(
+                vals,
+                bins=bins,
+                color=color,
+                alpha=0.55,
+                edgecolor="black",
+                linewidth=0.8,
+                label="Count",
+            )
+
+            if show_normal and std_val > 0 and len(bin_edges) > 1:
+                bin_width = float(bin_edges[1] - bin_edges[0])
+                x_grid = np.linspace(
+                    min(float(vals.min()), float(bin_edges[0])) - 0.1 * abs(std_val),
+                    max(float(vals.max()), float(bin_edges[-1])) + 0.1 * abs(std_val),
+                    200,
+                )
+                normal_pdf = (1.0 / (std_val * math.sqrt(2.0 * math.pi))) * np.exp(
+                    -0.5 * ((x_grid - mean_val) / std_val) ** 2
+                )
+                # Scale density to expected histogram bar height: N * bin_width * pdf(x)
+                expected_counts = len(vals) * bin_width * normal_pdf
+                ax.plot(x_grid, expected_counts, color="navy", linewidth=1.8, linestyle="-", label="Normal ref")
+
+            ax.axvline(mean_val, color="darkorange", linewidth=1.8, linestyle="--", label=f"Mean ({mean_val:.2f})")
+            ax.axvline(median_val, color="black", linewidth=1.5, linestyle=":", label=f"Median ({median_val:.2f})")
+
+            ax.set_xlabel("EEG Signal Value", fontsize=9.5)
+            ax.set_ylabel("Number of Observations", fontsize=9.5)
+            ax.set_title(f"{title}\n(n={len(vals)}, SD={std_val:.2f})", fontsize=10, pad=8)
+            ax.grid(axis="y", linestyle=":", alpha=0.6)
+            ax.legend(loc="best", fontsize=8)
+
+        for extra_idx in range(k, len(axes_flat)):
+            axes_flat[extra_idx].set_visible(False)
+
+        fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.14, wspace=0.28, hspace=0.45)
+
+        if save_path is not None:
+            save_path = Path(save_path)
+            save_path.parent.mkdir(parents=True, exist_ok=True)
+            out_file = save_path.with_name(f"{save_path.stem}_hist_part{f_idx + 1}{save_path.suffix}")
+            fig.savefig(out_file, dpi=300)
+
+    plt.show()
+
 
 if __name__ == "__main__":
 
@@ -356,3 +467,6 @@ if __name__ == "__main__":
     
     # Display plots (and optionally save PNGs to outputs/regression_results_*.png)
     plot_regression_results(all_plot_items, save_path="outputs/regression_results.png")
+
+    # Display distributions (and optionally save PNGs to outputs/eeg_distributions_*.png)
+    plot_eeg_histograms(dataset, save_path="outputs/eeg_distributions.png")
