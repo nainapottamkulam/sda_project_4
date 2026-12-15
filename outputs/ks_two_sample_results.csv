@@ -1,0 +1,9 @@
+Comparison,Label_A,n_A,Label_B,n_B,KS_Statistic_D,p_value,Reject_H0
+ADHD vs Control (Overall Mean),ADHD,22,Control,22,0.5,0.007289903434428559,True
+Female vs Male (Overall Mean),Female,22,Male,22,0.9090909090909091,8.991972490946842e-10,True
+Female ADHD vs Female Control (Overall Mean),Female ADHD,11,Female Control,11,1.0,2.835142154027603e-06,True
+Male ADHD vs Male Control (Overall Mean),Male ADHD,11,Male Control,11,0.9090909090909091,6.237312738860727e-05,True
+Active vs Resting State,Active,44,Resting,44,0.8409090909090909,4.837103860724668e-16,True
+Eyes Open vs Eyes Closed,Eyes Open,44,Eyes Closed,44,0.7954545454545454,4.353393474652201e-14,True
+Cognitive Challenge vs Eyes Closed,Cognitive Challenge,44,Eyes Closed,44,0.3409090909090909,0.011525671906739601,True
+Cognitive Challenge vs Eyes Open,Cognitive Challenge,44,Eyes Open,44,0.5454545454545454,2.342319686499291e-06,True
