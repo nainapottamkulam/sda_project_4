@@ -1,0 +1,25 @@
+Metric,Comparison,Label_A,n_A,Label_B,n_B,Statistic,p_value,Reject_H0
+delta,F4 Overall (delta): Female vs Male,Female,23,Male,55,0.21818181818181817,0.3599931869666699,False
+delta,F4 Overall (delta): Female Control vs Male Control,Female Control,13,Male Control,29,0.16445623342175067,0.9266548170650275,False
+delta,F4 Overall (delta): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.46153846153846156,0.06463606442340983,False
+theta,F4 Overall (theta): Female vs Male,Female,23,Male,55,0.1391304347826087,0.8586658268893421,False
+theta,F4 Overall (theta): Female Control vs Male Control,Female Control,13,Male Control,29,0.23872679045092837,0.588986469863403,False
+theta,F4 Overall (theta): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.2846153846153846,0.5139692116889002,False
+alpha,F4 Overall (alpha): Female vs Male,Female,23,Male,55,0.2339920948616601,0.2825540115201869,False
+alpha,F4 Overall (alpha): Female Control vs Male Control,Female Control,13,Male Control,29,0.20159151193633953,0.7792079039440397,False
+alpha,F4 Overall (alpha): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.3076923076923077,0.4181362941913881,False
+beta,F4 Overall (beta): Female vs Male,Female,23,Male,55,0.18735177865612648,0.5432212656755309,False
+beta,F4 Overall (beta): Female Control vs Male Control,Female Control,13,Male Control,29,0.22811671087533156,0.6485286475417598,False
+beta,F4 Overall (beta): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.18461538461538463,0.9300313309670112,False
+theta_beta_ratio,F4 Overall (theta_beta_ratio): Female vs Male,Female,23,Male,55,0.12569169960474308,0.9242317832417232,False
+theta_beta_ratio,F4 Overall (theta_beta_ratio): Female Control vs Male Control,Female Control,13,Male Control,29,0.1830238726790451,0.8602651215346785,False
+theta_beta_ratio,F4 Overall (theta_beta_ratio): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.3,0.4488158113100859,False
+delta_beta_ratio,F4 Overall (delta_beta_ratio): Female vs Male,Female,23,Male,55,0.2,0.4642247758768333,False
+delta_beta_ratio,F4 Overall (delta_beta_ratio): Female Control vs Male Control,Female Control,13,Male Control,29,0.1909814323607427,0.8338883847520181,False
+delta_beta_ratio,F4 Overall (delta_beta_ratio): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.4230769230769231,0.11173656438002443,False
+alpha_beta_ratio,F4 Overall (alpha_beta_ratio): Female vs Male,Female,23,Male,55,0.23478260869565218,0.2768726607991772,False
+alpha_beta_ratio,F4 Overall (alpha_beta_ratio): Female Control vs Male Control,Female Control,13,Male Control,29,0.3129973474801061,0.2733521431556059,False
+alpha_beta_ratio,F4 Overall (alpha_beta_ratio): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.24615384615384617,0.6876408117656564,False
+theta_alpha_ratio,F4 Overall (theta_alpha_ratio): Female vs Male,Female,23,Male,55,0.233201581027668,0.2875124765265874,False
+theta_alpha_ratio,F4 Overall (theta_alpha_ratio): Female Control vs Male Control,Female Control,13,Male Control,29,0.4323607427055703,0.050227862111803225,False
+theta_alpha_ratio,F4 Overall (theta_alpha_ratio): Female ADHD vs Male ADHD,Female ADHD,10,Male ADHD,26,0.2230769230769231,0.7918236496068075,False
