@@ -6,7 +6,7 @@ import scipy.io
 from scipy import signal, stats
 
 MAIN_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = MAIN_DIR / "outputs"
+OUTPUT_DIR = MAIN_DIR / "ks-outputs"
 
 METRICS = [
     "delta",
@@ -330,5 +330,5 @@ if __name__ == "__main__":
     tests_df[summary_cols].to_csv(tests_csv, index=False)
     print(f"\nSaved full table ({len(tests_df)} tests): {tests_csv}\n")
 
-    plot_subset = tests_df[tests_df["Metric"].isin(["alpha", "theta_beta_ratio"])]
+    plot_subset = tests_df[tests_df["Metric"].isin(["delta", "theta", "alpha", "beta"])]
     plot_ecdf_comparisons(plot_subset, per_fig=3, output_dir=OUTPUT_DIR)
